@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commonplace book | Alexa O.</title>
+  <meta name="description" content="Things I've seen, and people I've met. Alexa O.'s commonplace book.">
+  <meta property="og:title" content="Commonplace book | Alexa O.">
+  <meta property="og:description" content="Things I've seen, and people I've met. Alexa O.'s commonplace book.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b5542d'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23fff'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="home-link" href="https://alexaonghy.com">← Alexa O.</a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <!-- Always visible -->
+    <section class="intro">
+      <p class="kicker">Alexa O.'s</p>
+      <h1>Commonplace book</h1>
+      <p class="intro-text">A commonplace book is an old practice: a notebook of things that struck you, kept to return to later. This is mine. Things I've seen, and people I've met.</p>
+    </section>
+
+    <!-- Sneak peek: always visible. Replace each placeholder with <img src="assets/..." alt="..."> -->
+    <section class="peek" aria-label="Sneak peek">
+      <figure class="pinned pinned--left">
+        <div class="pinned-photo"><span class="placeholder">[Photo from my photography]</span></div>
+        <figcaption><span class="placeholder">[Caption]</span></figcaption>
+      </figure>
+      <figure class="pinned pinned--right">
+        <div class="pinned-photo"><span class="placeholder">[Photo of the book inscription]</span></div>
+        <figcaption><span class="placeholder">[Caption, e.g. the book and who wrote it]</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- Shown until the visitor unlocks the book -->
+    <section class="gate" data-locked-only>
+      <div class="upcoming" aria-hidden="true">
+        <p class="upcoming-label">Coming up</p>
+        <ol>
+          <li><span class="placeholder">[Title of the next post]</span></li>
+          <li><span class="placeholder">[Title of another post]</span></li>
+          <li><span class="placeholder">[Title of a third post]</span></li>
+        </ol>
+      </div>
+
+      <form class="gate-form" id="gate-form" novalidate>
+        <h2>Read the rest</h2>
+
+        <label class="field">
+          <span class="field-label">Email <span class="req" aria-hidden="true">*</span></span>
+          <input type="email" name="email" autocomplete="email" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">What piqued your interest? <span class="req" aria-hidden="true">*</span></span>
+          <input type="text" name="interest" maxlength="200" required>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Tell me about you!</span>
+          <textarea name="about" rows="3" maxlength="1000"></textarea>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" name="updates" value="yes">
+          <span>Keep me posted when Alexa shares something new.</span>
+        </label>
+
+        <p class="form-error" role="alert" hidden></p>
+        <button type="submit" class="unlock-btn">Open the book <span aria-hidden="true">→</span></button>
+
+        <p class="fine-print">I ask because this is how I keep in touch with people who appreciate similar things in life. Any email you use for lists works. It's only for my own research, and for updates if you opt in.</p>
+      </form>
+    </section>
+
+    <!-- Shown once unlocked -->
+    <section class="book" data-unlocked-only hidden>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" id="tab-things" aria-controls="panel-things" aria-selected="true">Things</button>
+        <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" tabindex="-1">People</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-things" aria-labelledby="tab-things">
+        <p class="panel-intro">Objects, art, exhibitions and ideas that stopped me in my tracks. For artworks, I credit the artist, the gallery and the city, so you can go see them yourself.</p>
+
+        <!-- One <article class="entry"> per post. The credit line is for artworks. -->
+        <article class="entry">
+          <p class="entry-date"><span class="placeholder">[Date]</span></p>
+          <h3><span class="placeholder">[Post title]</span></h3>
+          <div class="entry-photo"><span class="placeholder">[Photo, optional]</span></div>
+          <p><span class="placeholder">[What it is, and why it struck me.]</span></p>
+          <p class="credit"><span class="placeholder">[Artist]</span> · <span class="placeholder">[Gallery]</span> · <span class="placeholder">[City]</span></p>
+        </article>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+        <p class="panel-intro">Notes from conversations with people I've met along the way. I describe people rather than name them, unless they've said it's okay.</p>
+
+        <article class="entry">
+          <p class="entry-date"><span class="placeholder">[Date]</span></p>
+          <h3><span class="placeholder">[A description of the person, e.g. "A violin maker in Cremona"]</span></h3>
+          <p><span class="placeholder">[What we talked about, and what stayed with me.]</span></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Always visible -->
+    <section class="say-hi">
+      <p>Seen something that would inspire me or you'd like to connect? Got an idea? <a href="https://alexaonghy.com/contact.html">Say hi <span aria-hidden="true">→</span></a></p>
+    </section>
+  </main>
+
+  <script src="config.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>

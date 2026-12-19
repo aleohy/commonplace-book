@@ -380,6 +380,9 @@ h1 {
   margin: 0;
 }
 
+/* Two stills merged into one picture: bigger, so the subtitles stay readable */
+.snap--pair { flex-basis: 460px; }
+
 .snap img,
 .snap video {
   display: block;
@@ -399,5 +402,6 @@ h1 {
 
 @media (max-width: 560px) {
   .photo-rows { --row: 190px; gap: 18px 10px; }
+  .snap--pair { flex-basis: 100%; }
   .snap figcaption { font-size: 17px; }
 }

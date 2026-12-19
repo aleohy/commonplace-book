@@ -346,3 +346,58 @@ h1 {
   .pinned figcaption { font-size: 18px; }
   .upcoming li { font-size: 21px; }
 }
+
+/* Photos: rows that fill left to right without cropping anything */
+
+.book:not([hidden]) {
+  width: min(1080px, 100vw - 2 * clamp(16px, 5vw, 32px));
+  margin-left: 50%;
+  transform: translateX(-50%);
+}
+
+.year {
+  font-weight: 600;
+  font-size: 34px;
+  line-height: 1.1;
+  margin: 48px 0 18px;
+}
+
+.panel-intro + .year { margin-top: 0; }
+
+.photo-rows {
+  --row: 270px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 16px;
+}
+
+/* Soaks up the spare room so the last row doesn't stretch */
+.photo-rows::after { content: ""; flex: 1000 0 0; }
+
+.snap {
+  flex: var(--r) 1 calc(var(--r) * var(--row));
+  max-width: 100%;
+  margin: 0;
+}
+
+.snap img,
+.snap video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  background: var(--paper-deep);
+}
+
+.snap figcaption {
+  font-family: var(--hand);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--ink-soft);
+  padding-top: 6px;
+}
+
+@media (max-width: 560px) {
+  .photo-rows { --row: 190px; gap: 18px 10px; }
+  .snap figcaption { font-size: 17px; }
+}

@@ -140,13 +140,11 @@ h1 {
 }
 
 .upcoming-label,
-.panel-intro,
 .entry-date,
 .credit,
 .fine-print,
 .field-label,
-.check,
-.tab {
+.check {
   font-family: var(--sans);
 }
 
@@ -264,33 +262,7 @@ h1 {
 
 /* The book */
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  border-bottom: 1px solid var(--rule);
-  margin-bottom: 28px;
-}
-
-.tab {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  padding: 12px 6px;
-  margin-bottom: -1px;
-  cursor: pointer;
-}
-
-.tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
-.tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-
-.panel-intro {
-  font-size: 16px;
-  color: var(--ink-soft);
-  margin: 0 0 32px;
-}
+.book:focus { outline: none; }
 
 .entry {
   padding: 0 0 36px;
@@ -362,7 +334,7 @@ h1 {
   margin: 48px 0 18px;
 }
 
-.panel-intro + .year { margin-top: 0; }
+.year:first-child { margin-top: 0; }
 
 .photo-rows {
   --row: 270px;
@@ -372,16 +344,16 @@ h1 {
 }
 
 /* Soaks up the spare room so the last row doesn't stretch */
-.photo-rows::after { content: ""; flex: 1000 0 0; }
+.photo-rows::after { content: ""; flex: 10000 0 0; }
 
 .snap {
-  flex: var(--r) 1 calc(var(--r) * var(--row));
+  flex: calc(var(--r) * 10) 1 calc(var(--r) * var(--row));
   max-width: 100%;
   margin: 0;
 }
 
-/* Two stills merged into one picture: bigger, so the subtitles stay readable */
-.snap--pair { flex-basis: 460px; }
+/* The top row: bigger, so the subtitles in the merged stills stay readable */
+.snap--big { flex-basis: calc(var(--r) * 340px); }
 
 .snap img,
 .snap video {
@@ -402,6 +374,6 @@ h1 {
 
 @media (max-width: 560px) {
   .photo-rows { --row: 190px; gap: 18px 10px; }
-  .snap--pair { flex-basis: 100%; }
+  .snap--big { flex-basis: 100%; }
   .snap figcaption { font-size: 17px; }
 }

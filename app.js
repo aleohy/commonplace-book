@@ -1,4 +1,4 @@
-// Commonplace book: a soft email gate, then Things / People tabs.
+// Commonplace book: a soft email gate, then one page of dated photos.
 // The gate only hides content in the browser. Anyone determined can get past it, and that's fine.
 
 (function () {
@@ -59,36 +59,9 @@
     send.then(function () {
       remember();
       unlock();
-      var firstTab = document.querySelector('.tab[aria-selected="true"]');
-      if (firstTab) firstTab.focus();
+      var book = document.querySelector(".book");
+      book.focus({ preventScroll: true });
+      book.scrollIntoView({ block: "start" });
     });
   });
-
-  // ---- Tabs ----
-  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
-
-  function select(tab, focus) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.setAttribute("aria-selected", on ? "true" : "false");
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
-    });
-    if (focus) tab.focus();
-    history.replaceState(null, "", "#" + tab.textContent.trim().toLowerCase());
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener("click", function () { select(tab, false); });
-    tab.addEventListener("keydown", function (event) {
-      var next = null;
-      if (event.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
-      if (event.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
-      if (next) { event.preventDefault(); select(next, true); }
-    });
-  });
-
-  // Open the tab named in the link, e.g. .../#people
-  var fromHash = tabs.filter(function (t) { return "#" + t.textContent.trim().toLowerCase() === location.hash; })[0];
-  if (fromHash) select(fromHash, false);
 })();

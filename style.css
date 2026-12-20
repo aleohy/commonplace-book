@@ -430,3 +430,14 @@ h1 {
 @media (max-width: 560px) {
   .snap-title--long { font-size: 15px; padding: 14px 8px 8px; }
 }
+
+/* Let long titles scroll with the mouse wheel, trackpad or a finger */
+.snap-title {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.6) transparent;
+}
+@media (hover: hover) {
+  .has-title:hover .snap-title { pointer-events: auto; }
+}

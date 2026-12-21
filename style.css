@@ -441,3 +441,7 @@ h1 {
 @media (hover: hover) {
   .has-title:hover .snap-title { pointer-events: auto; }
 }
+
+/* A preview photo shown whole, at its own shape */
+.pinned-photo--natural { aspect-ratio: auto; }
+.pinned-photo--natural img { height: auto; }
